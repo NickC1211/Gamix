@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#17142e">
+    <meta name="description" content="Une borne de jeu rétro pour rejoindre une partie entre Paris et New York.">
+    <title>PLAYROOM — Le jeu nous relie</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="script.js"></script>
+  </head>
+  <body>
+    <canvas class="universe" id="universe" aria-hidden="true"></canvas>
+    <div class="screen">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="PLAYROOM, accueil">
+          <span class="brand-mark" aria-hidden="true">P<span>+</span></span>
+          <span class="brand-name">PLAYROOM<span class="brand-dot">.</span></span>
+        </a>
+        <div class="topbar-center"><span class="live-dot"></span> UNE BORNE, DEUX VILLES</div>
+        <div class="station">
+          <span class="station-icon" aria-hidden="true">⌖</span>
+          <span>STATION <strong>PARIS</strong></span>
+          <span class="station-divider"></span>
+          <span class="station-online">EN LIGNE</span>
+        </div>
+      </header>
+
+      <main class="main-layout">
+        <section class="intro" aria-labelledby="main-title">
+          <div class="eyebrow"><span class="eyebrow-line"></span> L'ART DE SE RENCONTRER</div>
+          <h1 id="main-title">Le jeu nous<br>relie<span class="title-period">.</span></h1>
+          <p class="intro-copy">De Paris à New York, une partie suffit<br class="desktop-break"> pour faire connaissance.</p>
+          <div class="city-route" aria-label="Connexion entre Paris et New York">
+            <span class="route-city"><span class="city-pin"></span> LOUVRE · PARIS</span>
+            <span class="route-track"><span class="route-plane">✦</span></span>
+            <span class="route-city"><span class="city-pin city-pin-alt"></span> THE MET · NEW YORK</span>
+          </div>
+
+          <div class="game-picker">
+            <div class="section-label"><span>CHOISIS TON JEU</span><span class="label-number">01 — 02</span></div>
+            <button class="game-card is-selected" type="button" data-game="chess" aria-pressed="true">
+              <span class="game-icon chess-icon" aria-hidden="true">♞</span>
+              <span class="game-details">
+                <span class="game-title">Échecs express</span>
+                <span class="game-meta">DUEL · 2 JOUEURS · 5 MIN</span>
+              </span>
+              <span class="game-arrow" aria-hidden="true">↗</span>
+              <span class="game-selected-mark" aria-hidden="true">✓</span>
+            </button>
+            <button class="game-card" type="button" data-game="race" aria-pressed="false">
+              <span class="game-icon race-icon" aria-hidden="true"><span>▰</span><span>▰</span><span>▰</span></span>
+              <span class="game-details">
+                <span class="game-title">Pixel sprint</span>
+                <span class="game-meta">COURSE · 2–4 JOUEURS · 3 MIN</span>
+              </span>
+              <span class="game-arrow" aria-hidden="true">↗</span>
+              <span class="game-selected-mark" aria-hidden="true">✓</span>
+            </button>
+          </div>
+          <div class="footnote"><span class="footnote-star">✳</span> Pas besoin de compte. Juste l’envie de jouer.</div>
+        </section>
+
+        <section class="join-panel" aria-labelledby="join-heading">
+          <div class="panel-glow" aria-hidden="true"></div>
+          <div class="panel-topline">
+            <span class="panel-tag"><span class="tag-square"></span> SALLE D'ATTENTE</span>
+            <span class="room-status"><span class="live-dot"></span> OUVERTE</span>
+          </div>
+          <div class="scan-heading">
+            <h2 id="join-heading">À toi de jouer<span> !</span></h2>
+            <p id="game-description">Scanne le code pour défier quelqu’un aux échecs.</p>
+          </div>
+
+          <div class="qr-stage">
+            <div class="qr-frame">
+              <span class="qr-corner corner-tl"></span>
+              <span class="qr-corner corner-tr"></span>
+              <span class="qr-corner corner-bl"></span>
+              <span class="qr-corner corner-br"></span>
+              <canvas id="qr-code" width="180" height="180" role="img" aria-label="Code QR pour rejoindre la salle de jeu"></canvas>
+              <span class="qr-spark qr-spark-one" aria-hidden="true">✦</span>
+              <span class="qr-spark qr-spark-two" aria-hidden="true">✳</span>
+            </div>
+          </div>
+          <div class="scan-instructions">
+            <span class="scan-step">01</span>
+            <span>Ouvre l’appareil photo de ton téléphone</span>
+            <span class="scan-separator">·</span>
+            <span class="scan-step">02</span>
+            <span>Scanne et rejoins la partie</span>
+          </div>
+
+          <div class="room-info">
+            <div class="room-id">
+              <span class="info-label">CODE DE LA SALLE</span>
+              <strong id="room-code">PAR-7K2</strong>
+            </div>
+            <div class="room-players">
+              <span class="info-label">JOUEURS EN ATTENTE</span>
+              <span class="players-count"><strong id="player-count">01</strong><span class="players-capacity"> / <span id="player-capacity">02</span></span><span class="player-dot"></span></span>
+            </div>
+            <button class="refresh-button" id="new-room" type="button" aria-label="Créer une nouvelle salle" title="Créer une nouvelle salle">↻</button>
+          </div>
+          <div class="panel-bottom">
+            <span><span class="bottom-spark">✦</span> UNE PARTIE, UN NOUVEAU LIEN</span>
+            <span>NO. <span id="room-number">001</span></span>
+          </div>
+        </section>
+
+        <div class="side-stamp" aria-hidden="true"><span>PLAY</span><span>TOGETHER</span><span class="stamp-star">✳</span></div>
+      </main>
+
+      <footer class="footer">
+        <span>UNE EXPÉRIENCE <strong>PLAYROOM</strong></span>
+        <span class="footer-center"><span class="footer-dot"></span> CONNECTÉ À NEW YORK <span class="footer-dash">—</span> <span class="clock" id="clock">--:--</span></span>
+        <span>FAIT POUR JOUER<span class="footer-heart"> ♥</span></span>
+      </footer>
+    </div>
+
+    <div class="join-toast" id="join-toast" role="status" aria-live="polite" hidden>
+      <div class="toast-card">
+        <span class="toast-icon" aria-hidden="true">✦</span>
+        <div><strong id="toast-title">Bienvenue dans la salle !</strong><p id="toast-message">Tu es prêt·e à jouer.</p></div>
+        <button id="toast-close" type="button" aria-label="Fermer">×</button>
+      </div>
+    </div>
+  </body>
+</html>
